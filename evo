@@ -1,0 +1,4 @@
+#!/bin/sh
+# Open Harness 入口：evo <命令> [参数]（在工作区目录里跑，或加 --dir）
+HERE=$(cd "$(dirname "$0")" && pwd)
+exec env PYTHONPATH="$HERE" python3 -m oh.cli "$@"

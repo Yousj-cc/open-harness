@@ -1,0 +1,28 @@
+{
+ "check": "python3 test_fizzbuzz.py",
+ "id": "fizzbuzz",
+ "prompt": "在当前目录写 fizzbuzz.py，实现 fizzbuzz(n)：n 能被 3 整除返回 'Fizz'，被 5 整除返回 'Buzz'，同时被 3 和 5 整除返回 'FizzBuzz'，否则返回 str(n)。注意：同时被 3 和 5 整除的情况必须优先判断。",
+ "scripted": {
+  "bad_files": {
+   "fizzbuzz.py": "def fizzbuzz(n):\n    if n % 3 == 0:\n        return 'Fizz'\n    if n % 5 == 0:\n        return 'Buzz'\n    return str(n)\n"
+  },
+  "good_files": {
+   "fizzbuzz.py": "def fizzbuzz(n):\n    if n % 15 == 0:\n        return 'FizzBuzz'\n    if n % 3 == 0:\n        return 'Fizz'\n    if n % 5 == 0:\n        return 'Buzz'\n    return str(n)\n"
+  },
+  "magic": "同时被 3 和 5 整除的情况必须优先判断",
+  "propose_edits": [
+   {
+    "content": "遇到多条件判断时，先处理最具体的组合条件：同时被 3 和 5 整除的情况必须优先判断。",
+    "file": "SYSTEM.md",
+    "mode": "append"
+   }
+  ],
+  "propose_lessons": [
+   "多条件分支要先判最具体的组合条件，再判单一条件"
+  ]
+ },
+ "setup_files": {
+  "test_fizzbuzz.py": "from fizzbuzz import fizzbuzz\n\nassert fizzbuzz(3) == 'Fizz'\nassert fizzbuzz(5) == 'Buzz'\nassert fizzbuzz(15) == 'FizzBuzz'\nassert fizzbuzz(7) == '7'\nassert fizzbuzz(30) == 'FizzBuzz'\nprint('all ok')\n"
+ },
+ "title": "写 fizzbuzz.py 并通过测试"
+}
