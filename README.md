@@ -37,6 +37,23 @@ max_proposals），失败任务标记后**优先重练**，多执行器可**赛�
 原文永久保留；`evo digest` 生成分层摘要（要点版 + 全量版），
 `evo search 关键词` 随时检索。上下文被压缩后，细节从这里捞回来。
 
+## 上下文虚拟化（evo ctx）
+
+内置 ctxmode（自研 Context Mode）：执行器的原始输出、日志、文件不直接进
+模型上下文，先全量落盘、切块进 SQLite FTS5 索引（trigram 分词，中文可搜），
+模型只用搜索取回相关片段，需要原文再定点提取；`stats` 量化省下的 token。
+
+```bash
+evo ctx run "dmesg | tail -500"   # 沙盒跑命令，全量入库，只回一行摘要
+evo ctx index big.log             # 文件入库
+evo ctx search "动力单元故障"      # 只回命中片段
+evo ctx get 3 --lines 120-140     # 定点取原文
+evo ctx stats                     # 入库/取回/节省统计
+```
+
+数据默认落在当前目录 `.evo-context/`。独立版在
+[context-mode](https://github.com/yousj666/context-mode) 仓库，本仓库内置同一份代码。
+
 ## 快速开始
 
 ```bash

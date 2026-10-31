@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -172,6 +173,19 @@ kind = "scripted"
 '''
 
 
+def cmd_ctx(args):
+    """上下文虚拟化（内置 ctxmode）：原始输出入库索引，只按需取回片段。
+
+    用法与独立版 ctx 相同：evo ctx run/index/add/fetch/search/get/list/drop/stats
+    数据默认落在当前目录的 .evo-context/（可用 --home 覆盖，写在子命令之前）。
+    """
+    from .ctxmode.cli import main as ctx_main
+    rest = list(args.rest or [])
+    if "--home" not in rest:
+        rest = ["--home", os.path.join(os.getcwd(), ".evo-context")] + rest
+    return ctx_main(rest)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="evo", description="Open Harness 通用自我进化工具")
     ap.add_argument("--dir", help="工作区目录（默认从当前目录向上找 oh.toml）")
@@ -187,6 +201,9 @@ def main(argv=None):
     sy = sub.add_parser("sync"); sy.add_argument("--to"); sy.set_defaults(fn=cmd_sync)
     dc = sub.add_parser("doctor"); dc.add_argument("--probe", action="store_true"); dc.set_defaults(fn=cmd_doctor)
     sub.add_parser("status").set_defaults(fn=cmd_status)
+    cx = sub.add_parser("ctx", help="上下文虚拟化：evo ctx run/search/stats ...（原始数据入库，只取片段）")
+    cx.add_argument("rest", nargs=argparse.REMAINDER)
+    cx.set_defaults(fn=cmd_ctx)
     args = ap.parse_args(argv)
     args.fn(args)
 
