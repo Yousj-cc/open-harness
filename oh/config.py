@@ -38,7 +38,7 @@ def load(root: Path) -> dict:
 
 
 def read_env_json(path: str | None) -> dict:
-    """读一个 JSON 凭证文件（如灵算 config），只取连接所需字段，值不外泄。"""
+    """读一个 JSON 凭证文件（如第三方渠道的 config），只取连接所需字段，值不外泄。"""
     if not path:
         return {}
     p = Path(os.path.expanduser(path))
@@ -49,5 +49,5 @@ def read_env_json(path: str | None) -> dict:
     for k in ("base_url", "baseURL", "api_base", "api_key", "key", "token", "model"):
         if k in data:
             out[k] = data[k]
-    # 灵算类配置常见嵌套：{ "anthropic": {...} } / { "providers": [...] } 时取顶层能认的
+    # 第三方渠道类配置常见嵌套：{ "anthropic": {...} } / { "providers": [...] } 时取顶层能认的
     return out

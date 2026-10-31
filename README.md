@@ -4,7 +4,7 @@
 
 1. **执行器全平台通用**：不绑 Codex/OpenCode。任何能命令行调用的 Agent
    （Codex、Claude Code、OpenCode、Gemini CLI、自写脚本……）和任何
-   OpenAI 兼容的模型 API（DeepSeek、灵算各线、官方 API）都能当执行器，
+   OpenAI 兼容的模型 API（DeepSeek、各类中转线、官方 API）都能当执行器，
    换执行器只改 `oh.toml` 一行。
 2. **进化成果直接长在 Muse 身上**：被进化的组件全是通用文件
    （系统提示、技能、经验档案、工具说明），`evo sync` 一键导成 Muse
@@ -18,8 +18,8 @@ Linux / macOS / Windows 都能跑（Windows 下 check 命令走系统 shell，
 
 | 执行器 | 类型 | 状态 |
 |---|---|---|
-| Codex（DeepSeek/灵算 GPT 线） | command | 已实测拉起并收到完整 harness 提示；需要环境里有 `LINGUANG_API_KEY`（Codex 自身配置要求），`evo` 会自动透传 |
-| Claude Code（灵算 Claude 线） | command | 适配器就绪；当前通道只回罐头问候（`evo doctor --probe` 可复测），通道恢复后即刻可用 |
+| Codex | command | 已实测拉起并收到完整 harness 提示；需要其自身配置的 API Key 环境变量，`evo` 会自动透传 |
+| Claude Code | command | 适配器就绪；`evo doctor --probe` 可探活通道，只回固定问候之类的坏通道能被抓出 |
 | 任意 CLI Agent | command | 模板可配：`command = "你的命令 {workdir}"`，prompt 走 stdin |
 | 模型 API（OpenAI 兼容） | api | 已用本地 mock 服务实测全链路（回 JSON 写文件、评判通过） |
 | scripted（确定性） | scripted | 内置，用于零成本验证进化循环与回归测试 |

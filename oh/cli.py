@@ -105,7 +105,7 @@ def cmd_sync(args):
 
 def cmd_doctor(args):
     """执行器体检：命令在不在、API 通不通；--probe 真发一句测试话，
-    能抓出『只会回罐头问候』的坏通道（如灵算 Claude 线）。"""
+    能抓出『只会回罐头问候』的坏通道（如某些第三方中转线）。"""
     import shutil as _sh
     import tempfile
     import urllib.request as _u
@@ -164,7 +164,7 @@ command = "codex exec --sandbox workspace-write -"
 [executors.claude]
 kind = "command"
 command = "claude -p --dangerously-skip-permissions"
-env_json = "~/.config/lingsuan/config.json"
+env_json = "~/.config/your-provider/config.json"
 env_map = { base_url = "ANTHROPIC_BASE_URL", api_key = "ANTHROPIC_API_KEY" }
 
 [executors.scripted]
