@@ -3,7 +3,7 @@
 思路对齐 Google Research 的 Harness²（递归自我改进），但做了两点关键改造：
 
 1. **执行器全平台通用**：不绑 Codex/OpenCode。任何能命令行调用的 Agent
-   （Codex、Claude Code、OpenCode、Gemini CLI、自写脚本……）和任何
+   （Meta Muse、Codex、Claude Code、OpenCode、Gemini CLI、自写脚本……）和任何
    OpenAI 兼容的模型 API（DeepSeek、各类中转线、官方 API）都能当执行器，
    换执行器只改 `oh.toml` 一行。
 2. **进化成果直接长在 Muse 身上**：被进化的组件全是通用文件
