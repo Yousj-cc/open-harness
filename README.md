@@ -74,3 +74,7 @@ evo digest --days 7
 进化只改 harness 组件文件（系统提示/技能/经验/工具说明），不碰任务
 工作区以外的东西；组件版本全部 git 留痕，可回滚；删数据等不可逆
 操作不在工具能力范围内，仍按老规矩等用户单次确认。
+
+## License
+
+MIT + NO CLAUDE License (MITNC-1.0) — see [LICENSE](LICENSE). No Claude / Anthropic use permitted.
